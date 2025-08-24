@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TUF → GFG</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 16px; width: 320px; }
+      h3 { margin-top: 0; }
+      code { background: #f6f8fa; padding: 2px 6px; border-radius: 6px; }
+      .note { font-size: 12px; color: #555; }
+      .api { margin-top: 12px; display: flex; gap: 8px; }
+      input { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #ddd; }
+      button { padding: 8px 10px; border-radius: 8px; border: 0; background: #1e7e34; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h3>TakeUForward → GFG Finder</h3>
+    <p>Click the floating <b>GFG 🔗</b> button on a TakeUForward problem page.</p>
+    <div class="api">
+      <input id="key" placeholder="Gemini API Key" type="password" />
+      <button id="save">Save</button>
+    </div>
+    <p class="note">This saves your key to <code>chrome.storage</code>. (Optional)</p>
+    <script>
+      // Optional: allow saving the key into storage and inject into background on demand.
+      document.getElementById("save").addEventListener("click", async () => {
+        const key = document.getElementById("key").value.trim();
+        if (!key) return alert("Enter a key first.");
+        await chrome.storage.sync.set({ GEMINI_API_KEY: key });
+        alert("Saved!");
+      });
+    </script>
+  </body>
+</html>
